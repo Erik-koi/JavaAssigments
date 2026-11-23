@@ -1,0 +1,45 @@
+.root {
+    -fx-font-family: "sans-serif";
+    -fx-font-size: 14px;
+    -fx-background-color: #f4f7fb;
+}
+
+.title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17324d;
+}
+
+.instructions {
+    -fx-text-fill: #526579;
+}
+
+.label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #263b50;
+}
+
+.text-field,
+.combo-box {
+    -fx-pref-height: 38px;
+}
+
+.convert-button {
+    -fx-padding: 9px 24px;
+    -fx-font-weight: bold;
+    -fx-background-color: #1769aa;
+    -fx-text-fill: white;
+}
+
+.convert-button:hover {
+    -fx-background-color: #12568d;
+}
+
+.status {
+    -fx-min-height: 20px;
+    -fx-text-fill: #287044;
+}
+
+.status.error {
+    -fx-text-fill: #b42318;
+}
