@@ -1,0 +1,29 @@
+.root {
+    -fx-font-family: "sans-serif";
+    -fx-font-size: 14px;
+    -fx-background-color: #f4f7fb;
+}
+
+.heading {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17324d;
+}
+
+.text-field,
+.text-area {
+    -fx-font-size: 14px;
+}
+
+.button {
+    -fx-padding: 8px 18px;
+}
+
+.status {
+    -fx-text-fill: #40566b;
+}
+
+.list-cell {
+    -fx-padding: 9px;
+    -fx-wrap-text: true;
+}
