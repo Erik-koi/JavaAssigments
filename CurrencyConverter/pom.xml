@@ -20,6 +20,11 @@
             <artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.mariadb.jdbc</groupId>
+            <artifactId>mariadb-java-client</artifactId>
+            <version>3.5.3</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -29,7 +34,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>com.example.javafxproject.CurrencyConverterView</mainClass>
+                    <mainClass>com.example.javafxproject.view.CurrencyConverterView</mainClass>
                 </configuration>
             </plugin>
         </plugins>

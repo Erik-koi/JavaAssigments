@@ -1,5 +1,8 @@
-package com.example.javafxproject;
+package com.example.javafxproject.view;
 
+import com.example.javafxproject.controller.CurrencyController;
+import com.example.javafxproject.dao.CurrencyDao;
+import com.example.javafxproject.entity.Currency;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -13,6 +16,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.util.List;
 import java.util.regex.Pattern;
 
 public class CurrencyConverterView extends Application {
@@ -23,17 +27,17 @@ public class CurrencyConverterView extends Application {
     private final ComboBox<Currency> sourceCurrency = new ComboBox<>();
     private final ComboBox<Currency> targetCurrency = new ComboBox<>();
     private final Label statusLabel = new Label();
+    private final Button convertButton = new Button("Convert");
     private CurrencyController controller;
 
     @Override
     public void start(Stage stage) {
-        CurrencyModel model = new CurrencyModel();
-        controller = new CurrencyController(model, this);
+        controller = new CurrencyController(new CurrencyDao(), this);
 
         Label title = new Label("Currency Converter");
         title.getStyleClass().add("title");
         Label instructions = new Label(
-                "Enter an amount, choose the currencies, then select Convert. Rates are sample values against USD.");
+                "Enter an amount, choose the currencies, then select Convert. Rates are stored against USD.");
         instructions.getStyleClass().add("instructions");
         instructions.setWrapText(true);
 
@@ -42,11 +46,6 @@ public class CurrencyConverterView extends Application {
                 AMOUNT_PATTERN.matcher(change.getControlNewText()).matches() ? change : null));
         resultField.setEditable(false);
         resultField.setPromptText("Converted amount");
-
-        sourceCurrency.getItems().setAll(model.getCurrencies());
-        targetCurrency.getItems().setAll(model.getCurrencies());
-        sourceCurrency.setValue(model.getCurrencies().get(0));
-        targetCurrency.setValue(model.getCurrencies().get(1));
         sourceCurrency.setMaxWidth(Double.MAX_VALUE);
         targetCurrency.setMaxWidth(Double.MAX_VALUE);
 
@@ -62,9 +61,9 @@ public class CurrencyConverterView extends Application {
         form.add(sourceCurrency, 0, 3);
         form.add(targetCurrency, 1, 3);
 
-        Button convertButton = new Button("Convert");
         convertButton.getStyleClass().add("convert-button");
         convertButton.setDefaultButton(true);
+        convertButton.setDisable(true);
         convertButton.setOnAction(event -> controller.handleConvert());
 
         statusLabel.getStyleClass().add("status");
@@ -74,7 +73,7 @@ public class CurrencyConverterView extends Application {
         root.getStyleClass().add("root");
 
         Scene scene = new Scene(root, 560, 360);
-        var stylesheet = getClass().getResource("currency-converter.css");
+        var stylesheet = getClass().getResource("/com/example/javafxproject/currency-converter.css");
         if (stylesheet != null) {
             scene.getStylesheets().add(stylesheet.toExternalForm());
         }
@@ -84,6 +83,8 @@ public class CurrencyConverterView extends Application {
         stage.setMinHeight(330);
         stage.setScene(scene);
         stage.show();
+
+        controller.loadCurrencies();
     }
 
     public String getAmountInput() {
@@ -98,8 +99,27 @@ public class CurrencyConverterView extends Application {
         return targetCurrency.getValue();
     }
 
+    public void setCurrencies(List<Currency> currencies) {
+        sourceCurrency.getItems().setAll(currencies);
+        targetCurrency.getItems().setAll(currencies);
+        if (!currencies.isEmpty()) {
+            sourceCurrency.setValue(currencies.get(0));
+            targetCurrency.setValue(currencies.size() > 1 ? currencies.get(1) : currencies.get(0));
+            convertButton.setDisable(false);
+        } else {
+            sourceCurrency.setValue(null);
+            targetCurrency.setValue(null);
+            convertButton.setDisable(true);
+        }
+    }
+
     public void showResult(String result) {
         resultField.setText(result);
+        statusLabel.setText("");
+        statusLabel.getStyleClass().remove("error");
+    }
+
+    public void showReady() {
         statusLabel.setText("");
         statusLabel.getStyleClass().remove("error");
     }

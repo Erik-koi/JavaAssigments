@@ -1,4 +1,4 @@
-package com.example.javafxproject;
+package com.example.javafxproject.entity;
 
 import java.math.BigDecimal;
 import java.util.Objects;
