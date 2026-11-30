@@ -8,6 +8,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="currency-converter" />
         <module name="javafx-project" />
+        <module name="notes-app" />
       </profile>
     </annotationProcessing>
   </component>
