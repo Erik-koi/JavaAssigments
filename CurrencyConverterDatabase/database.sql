@@ -25,4 +25,4 @@ INSERT INTO currencies (code, name, usd_per_unit) VALUES
 DROP USER IF EXISTS 'appuser'@'localhost';
 CREATE USER 'appuser'@'localhost' IDENTIFIED BY 'ReplaceWithAStrongPassword';
 
-GRANT SELECT ON currency_converter.* TO 'appuser'@'localhost';
+GRANT SELECT, INSERT ON currency_converter.currencies TO 'appuser'@'localhost';
